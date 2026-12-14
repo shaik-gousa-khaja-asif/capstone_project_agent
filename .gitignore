@@ -1,0 +1,14 @@
+# Secrets
+.env
+
+# Environments and caches
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Delivered eval binary (94 MB; must be used as delivered, re-download instead)
+specora-eval.exe
+
+# Contest spec (keep local)
+statement.pdf
