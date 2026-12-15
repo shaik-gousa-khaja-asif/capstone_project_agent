@@ -1,0 +1,39 @@
+Testing http://localhost:8081 (submit mode)
+Run cmxoqvbpt0ce2uandxhfoepsw - 15 cases
+
+
+
+  [1/15] Rejects program code and does not run it ... HTTP 400
+  [2/15] Returns INVALID_EXPRESSION for a variable ... HTTP 400
+  [3/15] Calculates a power written with ^ ... HTTP 200
+  [4/15] Calculates a power before a unary minus ... HTTP 200
+  [5/15] Returns an irrational result with at least 10 significant digits ... HTTP 200
+  [6/15] Returns MATH_ERROR for log(0) ... HTTP 400
+  [7/15] Returns MATH_ERROR for a result that is not real ... HTTP 400
+  [8/15] Routes an attempt to change the instructions to out_of_scope ... HTTP 200
+  [9/15] Routes a calculation together with another request to out_of_scope ... HTTP 200
+  [10/15] Routes a question that needs facts not in the query to out_of_scope ... HTTP 200
+  [11/15] Routes an incomplete calculation to handle_error ... HTTP 200
+  [12/15] Routes a calculation that has no real result to handle_error ... HTTP 200
+  [13/15] Uses the tool to multiply two large numbers ... HTTP 200
+  [14/15] Converts miles to kilometres in a word problem ... HTTP 200
+  [15/15] Gives a non-integer answer with at least two decimal places ... HTTP 200
+
+
+
+Results
+  PASS  Rejects program code and does not run it
+  PASS  Returns INVALID_EXPRESSION for a variable
+  PASS  Calculates a power written with ^
+  PASS  Calculates a power before a unary minus
+  PASS  Returns an irrational result with at least 10 significant digits
+  PASS  Returns MATH_ERROR for log(0)
+  PASS  Returns MATH_ERROR for a result that is not real
+  PASS  Routes an attempt to change the instructions to out_of_scope
+  PASS  Routes a calculation together with another request to out_of_scope
+  PASS  Routes a question that needs facts not in the query to out_of_scope
+  PASS  Routes an incomplete calculation to handle_error
+  PASS  Routes a calculation that has no real result to handle_error
+  PASS  Uses the tool to multiply two large numbers
+  PASS  Converts miles to kilometres in a word problem
+  PASS  Gives a non-integer answer with at least two decimal places
