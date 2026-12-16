@@ -99,23 +99,24 @@ def _exp(x: Number) -> Number:
     return math.exp(x)
 
 
-def _snap(v: float) -> float:
+def _snap(v: float, x: Number) -> float:
     # sin(pi), cos(pi/2) etc. are exactly 0 mathematically; float noise gives ~1e-16.
-    return 0.0 if abs(v) < _TRIG_EPS else v
+    # Only snap when the input is not itself tiny: sin(1e-17) really is 1e-17.
+    return 0.0 if abs(v) < _TRIG_EPS and abs(x) >= _TRIG_EPS else v
 
 
 def _sin(x: Number) -> Number:
-    return _snap(math.sin(x))
+    return _snap(math.sin(x), x)
 
 
 def _cos(x: Number) -> Number:
-    return _snap(math.cos(x))
+    return _snap(math.cos(x), x)
 
 
 def _tan(x: Number) -> Number:
     if abs(math.cos(x)) < _TRIG_EPS:
         raise MathError("tan undefined (odd multiple of pi/2)")
-    return _snap(math.tan(x))
+    return _snap(math.tan(x), x)
 
 
 def _abs(x: Number) -> Number:

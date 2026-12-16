@@ -70,6 +70,22 @@ def test_precise_results(expr, expected):
 
 
 @pytest.mark.parametrize(
+    "expr, expected",
+    [
+        ("sin(0.00000000000000001)", 1e-17),
+        ("tan(0.00000000000000001)", 1e-17),
+        ("-sin(0.00000000000000001)", -1e-17),
+        ("sin(0.0000000001)", 1e-10),
+    ],
+)
+def test_tiny_trig_results_are_not_snapped_to_zero(expr, expected):
+    # Snapping float noise to 0 (sin(pi) -> 0) must not erase genuinely tiny values.
+    result = evaluate(expr)
+    assert result != 0
+    assert f"{result:.10g}" == f"{expected:.10g}"
+
+
+@pytest.mark.parametrize(
     "expr",
     [
         "1/0",
